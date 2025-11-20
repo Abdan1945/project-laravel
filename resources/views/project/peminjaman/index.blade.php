@@ -32,7 +32,7 @@
                 </div>
             </form>
         </div>
-    </div>
+    
 
     <!-- Alert Success -->
     @if (session('success'))
@@ -100,23 +100,23 @@
                                         {{ $pj->bukus->sum('pivot.jumlah') }}
                                     </td>
 
-                                    <td class="text-center">
-                                        <a href="{{ route('peminjaman.show', $pj->id) }}"
-                                            class="btn btn-sm btn-info text-white mb-1">Show</a>
-
-                                        <a href="{{ route('peminjaman.edit', $pj->id) }}"
-                                            class="btn btn-sm btn-warning text-white mb-1">Edit</a>
-
-                                        <form action="{{ route('peminjaman.destroy', $pj->id) }}"
-                                            method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('Yakin ingin menghapus data ini?')"
-                                                class="btn btn-sm btn-danger mb-1">
-                                                Hapus
+                                    <td>
+                                        <div class="dropdown">
+                                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                                            <i class="bx bx-dots-vertical-rounded"></i>
                                             </button>
-                                        </form>
+                                            <div class="dropdown-menu">
+                                            <a class="dropdown-item" href="{{ route('peminjaman.show', $pj->id) }}" ><i class="bx bx-show me-2"></i> Show</a>
+                                            <a class="dropdown-item" href="{{ route('peminjaman.edit', $pj->id) }}" ><i class="bx bx-edit-alt me-2"></i> Edit</a>
+                                            <form action="{{ route('peminjaman.destroy', $pj->id) }}" method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                              <button type="submit" onclick="return" class="dropdown-item""><i class="bx bx-trash me-2"></i> Delete</a>
+                                            </form> 
+                              
+                                            </div>      
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
@@ -131,5 +131,10 @@
 
         </div>
     </div>
+    
 </div>
 @endsection
+
+<div class="card">
+
+            </div>

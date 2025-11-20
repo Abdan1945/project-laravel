@@ -4,20 +4,24 @@ namespace App\Http\Controllers;
 use App\Models\Buku;
 use App\Models\KategoriBuku;
 use App\Models\Pengarang;
+
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class BukuController extends Controller
 {
     public function index()
     {
         $bukus = Buku::with(['kategoriBuku', 'pengarangs'])->latest()->get();
+        
         return view('project.buku.index', compact('bukus'));
     }
 
     public function create()
-    {
+    { 
         $kategoris  = KategoriBuku::all();
-        $pengarangs = Pengarang::all();
+        $pengarangs = Pengarang::all();       
+
         return view('project.buku.create', compact('kategoris', 'pengarangs'));
     }
 
@@ -41,7 +45,7 @@ class BukuController extends Controller
 
         // 2. Attach pengarang ke pivot buku_pengarang
         $buku->pengarangs()->attach($request->pengarang_id);
-
+        Alert::success('Success Title', 'Success Message');
         return redirect()->route('buku.index')->with('success', 'Transaksi berhasil ditambahkan.');
     }
 
@@ -88,9 +92,14 @@ class BukuController extends Controller
 
     public function destroy($id)
     {
-        $buku = Buku::findOrFail($id);
+        $buku = Buku::findOrFail($id);+
         $buku->delete();
 
-        return redirect()->route('buku.index')->with('success', 'Buku berhasil dihapus.');
+        Alert::warning('Delete User!', 'Are you sure you want to delete?')
+              ->showConfirmButton('Yes')
+              ->showCancelButton('No');
+
+        return redirect()->route('buku.index');
+        
     }
 }

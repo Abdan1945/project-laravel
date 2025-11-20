@@ -17,7 +17,8 @@
     @endif
 
     <div class="card shadow-sm">
-        <div class="card-body">
+       <div class="col-md-6">
+                  <div class="card-body">
             <form action="{{ route('buku.store') }}" method="POST">
                 @csrf
 
@@ -90,6 +91,8 @@
                 </div>
             </form>
         </div>
+    </div>
+</div>
     </div>
 </div>
 @endsection

@@ -23,13 +23,22 @@
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $kategori->nama_kategori }}</td>
                         <td class="text-center">
-                            <a href="{{ route('kategori.show', $kategori->id) }}" class="btn btn-outline-dark btn-sm">Show</a>
-                            <a href="{{ route('kategori.edit', $kategori->id) }}" class="btn btn-outline-success btn-sm">Edit</a>
-                            <form action="{{ route('kategori.destroy', $kategori->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
-                            </form>
+                           <div class="dropdown">
+                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                              <i class="bx bx-dots-vertical-rounded"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                              <a class="dropdown-item" href="{{ route('kategori.show', $kategori->id) }}" ><i class="bx bx-show me-2"></i> Show</a>
+                              <a class="dropdown-item" href="{{ route('kategori.edit', $kategori->id) }}" ><i class="bx bx-edit-alt me-2"></i> Edit</a>
+                             <form action="{{ route('kategori.destroy', $kategori->id) }}" method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                              <button type="submit" onclick="return" class="dropdown-item""><i class="bx bx-trash me-2"></i> Delete</a>
+                                            </form> 
+                              
+                            </div>
+                            </div>
+                          </div>
                         </td>
                     </tr>
                     @empty

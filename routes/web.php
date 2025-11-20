@@ -18,6 +18,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
 });
 
 Route::group(['prefix' => 'project', 'middleware' => 'auth'], function () {
+    Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
      Route::get('/peminjaman/search', [App\Http\Controllers\PeminjamanController::class, 'search'])->name('peminjaman.search');
     Route::resource('peminjaman', App\Http\Controllers\PeminjamanController::class);
     Route::resource('kategori', App\Http\Controllers\KategoriBukuController::class);

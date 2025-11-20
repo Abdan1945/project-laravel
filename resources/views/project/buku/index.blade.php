@@ -1,36 +1,27 @@
 @extends('layouts.dashboard')
 
 @section('content')
-<div class="container mt-5">
-    <div class="card shadow-lg border-0 rounded-4">
-        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">📚 Daftar Buku</h4>
-            <a href="{{ route('buku.create') }}" class="btn btn-light text-primary fw-semibold">
-                + Tambah Buku
-            </a>
-        </div>
-
-        <div class="card-body">
-            @if(session('success'))
-                <div class="alert alert-success fw-semibold">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            <div class="table-responsive">
-                <table class="table table-hover align-middle text-center">
-                    <thead class="table-primary text-dark">
-                        <tr>
-                            <th>No</th>
-                            <th>Judul</th>
-                            <th>Kategori</th>
-                            <th>Pengarang</th>
-                            <th>Stok</th>
-                            <th>Tahun</th>
-                            <th>Aksi</th>
-                        </tr>
+<h4 class="fw-bold py-3 mb-4"><span class="texti-muted fw-lght"> Tabel Buku</span> </h4>
+<div class="card">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="card-header">Daftar Buku</h5>
+        <a href="{{ route('buku.create') }}" class="btn btn-primary ">Tambah Data</a>
+                
+            </div>
+                <div class="table-responsive text-nowrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Pengarang</th>
+                        <th>Stok</th>
+                        <th>Tahun</th>
+                        <th>Aksi</th>
+                      </tr>
                     </thead>
-                    <tbody>
+                     <tbody>
                         @forelse ($bukus as $index => $buku)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
@@ -47,22 +38,23 @@
                                 </td>
                                 <td>{{ $buku->stok }}</td>
                                 <td>{{ $buku->tahun }}</td>
-                                <td>
-                                    <a href="{{ route('buku.show', $buku->id) }}" 
-                                       class="btn btn-sm btn-warning text-white fw-semibold me-1">
-                                        🔍 Show
-                                    </a>
-                                    <a href="{{ route('buku.edit', $buku->id) }}" 
-                                       class="btn btn-sm btn-warning text-white fw-semibold me-1">
-                                        ✏️ Edit
-                                    </a>
-
-                                      <form action="{{ route('buku.destroy', $buku->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
-                                    </form>
-                                </td>
+                               <td>
+                          <div class="dropdown">
+                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                              <i class="bx bx-dots-vertical-rounded"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                              <a class="dropdown-item" href="{{ route('buku.show', $buku->id) }}" ><i class="bx bx-show me-2"></i> Show</a>
+                              <a class="dropdown-item" href="{{ route('buku.edit', $buku->id) }}" ><i class="bx bx-edit-alt me-2"></i> Edit</a>
+                              <form action="{{ route('buku.destroy', $buku->id) }}" method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                              <button class="dropdown-item""><i class="bx bx-trash me-2"></i> Delete</button>
+                                            </form> 
+                              
+                            </div>
+                          </div>
+                        </td>
                             </tr>
                         @empty
                             <tr>
@@ -72,11 +64,9 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
+                  </table>
+                </div>
+              </div>
+            
 
 @endsection

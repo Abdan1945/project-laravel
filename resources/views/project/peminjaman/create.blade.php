@@ -66,8 +66,8 @@
                                 @foreach ($buku as $book)
                                 <option value="{{ $book->id }}" data-stok="{{ $book->stok }}">
                                     {{ $book->kategoriBuku->nama_kategori }} -
-                                    {{ $book->pengarangs->first()->nama_pengarang }} -
-                                    {{ $book->judul }}
+                                    {{ $book->judul }} -
+                                    {{ $book->pengarangs->first()->nama_pengarang }} 
                                 </option>
                                 @endforeach
                             </select>
