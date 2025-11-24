@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Pengarang;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class PengarangController extends Controller
 {
     public function index()
     {
         $pengarangs = Pengarang::all();
+
+          $title = 'Delete Data!';
+        $text = "Are you sure you want to delete?";
+        confirmDelete($title, $text);
         return view('project.pengarang.index', compact('pengarangs'));
     }
 
@@ -29,11 +34,12 @@ class PengarangController extends Controller
         $pengarangs = new Pengarang();
         $pengarangs->nama_pengarang = $request->nama_pengarang;
         $pengarangs->save();
-        
+
+         Alert::success('Berhasil', 'Data Kategori Buku berhasil ditambahkan.');
         return redirect()->route('pengarang.index')->with('success', 'Pengarang berhasil ditambahkan.');
     }
 
-   
+
     public function show(string $id)
     {
         $pengarangs = Pengarang::findOrFail($id);
@@ -58,7 +64,7 @@ class PengarangController extends Controller
         $pengarangs = new Pengarang();
         $pengarangs->nama_pengarang = $request->nama_pengarang;
         $pengarangs->save();
-        
+
         return redirect()->route('pengarang.index')->with('success', 'Pengarang berhasil ditambahkan.');
     }
 
@@ -68,6 +74,7 @@ class PengarangController extends Controller
         $pengarangs = Pengarang::findOrFail($id);
         $pengarangs->delete();
 
+            Alert::success('Berhasil', 'Data Pengarang berhasil dihapus.');
         return redirect()->route('pengarang.index')->with('success', 'Pengarang berhasil dihapus.');
     }
 }

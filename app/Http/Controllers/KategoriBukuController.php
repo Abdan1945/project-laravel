@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriBuku;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class KategoriBukuController extends Controller
 {
@@ -11,6 +12,10 @@ class KategoriBukuController extends Controller
     public function index()
     {
         $kategoris = KategoriBuku::all();
+
+          $title = 'Delete Data!';
+        $text = "Are you sure you want to delete?";
+        confirmDelete($title, $text);
         return view('project.kategori.index', compact('kategoris'));
         $this->middleware('auth');
     }
@@ -31,7 +36,8 @@ class KategoriBukuController extends Controller
         $kategoris = new KategoriBuku();
         $kategoris->nama_kategori = $request->nama_kategori;
         $kategoris->save();
-        
+          Alert::success('Berhasil', 'Data Kategori Buku berhasil ditambahkan.');
+
         return redirect()->route('kategori.index')->with('success', 'Kategori Buku berhasil ditambahkan.');
     }
 
@@ -62,7 +68,7 @@ class KategoriBukuController extends Controller
         $kategoris = KategoriBuku::findOrFail($id);
         $kategoris->nama_kategori = $request->nama_kategori;
         $kategoris->save();
-        
+
         return redirect()->route('kategori.index')->with('success', 'Kategori Buku berhasil diupdate.');
     }
 
@@ -73,7 +79,7 @@ class KategoriBukuController extends Controller
     {
         $kategoris = KategoriBuku::findOrFail($id);
         $kategoris->delete();
-        
+
         return redirect()->route('kategori.index')->with('success', 'Kategori Buku berhasil dihapus.');
     }
 }

@@ -32,7 +32,7 @@
                 </div>
             </form>
         </div>
-    
+
 
     <!-- Alert Success -->
     @if (session('success'))
@@ -108,13 +108,10 @@
                                             <div class="dropdown-menu">
                                             <a class="dropdown-item" href="{{ route('peminjaman.show', $pj->id) }}" ><i class="bx bx-show me-2"></i> Show</a>
                                             <a class="dropdown-item" href="{{ route('peminjaman.edit', $pj->id) }}" ><i class="bx bx-edit-alt me-2"></i> Edit</a>
-                                            <form action="{{ route('peminjaman.destroy', $pj->id) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                              <button type="submit" onclick="return" class="dropdown-item""><i class="bx bx-trash me-2"></i> Delete</a>
-                                            </form> 
-                              
-                                            </div>      
+                                            <a href="{{ route('peminjaman.destroy', $pj->id) }}" class="dropdown-item  bx bx-trash me-3"
+                                            data-confirm-delete="true">Delete</a>
+
+                                            </div>
                                             </div>
                                         </div>
                                     </td>
@@ -131,7 +128,7 @@
 
         </div>
     </div>
-    
+
 </div>
 @endsection
 

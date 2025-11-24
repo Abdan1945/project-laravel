@@ -30,12 +30,8 @@
                             <div class="dropdown-menu">
                               <a class="dropdown-item" href="{{ route('pengarang.show', $pengarang->id) }}" ><i class="bx bx-show me-2"></i> Show</a>
                               <a class="dropdown-item" href="{{ route('pengarang.edit', $pengarang->id) }}" ><i class="bx bx-edit-alt me-2"></i> Edit</a>
-                              <form action="{{ route('pengarang.destroy', $pengarang->id) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                              <button type="submit" onclick="return" class="dropdown-item""><i class="bx bx-trash me-2"></i> Delete</a>
-                                            </form> 
-                              
+                             <a href="{{ route('pengarang.destroy', $pengarang->id) }}" class="dropdown-item  bx bx-trash me-3"
+                                            data-confirm-delete="true">Delete</a>
                             </div>
                             </div>
                           </div>

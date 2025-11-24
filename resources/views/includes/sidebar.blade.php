@@ -87,6 +87,15 @@
               </a>
             </li>
             <li class="menu-header small text-uppercase">
+              <span class="menu-header-text">Pengarang Buku</span>
+            </li>
+            <li class="menu-item">
+              <a href="{{ route('pengarang.index') }}" class="menu-link ">
+                <i class="menu-icon tf-icons bx bx-dock-top"></i>
+                <div >Pengarang Buku</div>
+              </a>
+            </li>
+            <li class="menu-header small text-uppercase">
               <span class="menu-header-text">Buku</span>
             </li>
             <li class="menu-item">

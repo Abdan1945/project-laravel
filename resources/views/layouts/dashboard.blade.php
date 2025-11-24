@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
 
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <!-- Page CSS -->
 
@@ -63,6 +64,13 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js') }} in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="{{ asset('assets/js/config.js') }}"></script>
+     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+     <script>
+         $(document).ready(function() {
+             $('.js-multiple').select2();
+         });
+
+     </script>
   </head>
 
   <body>
@@ -73,14 +81,14 @@
 
 
         {{-- Sidebar --}}
-        @include('layouts.dashboard.sidebar')
+        @include('includes.sidebar')
         {{-- end Sidebar --}}
         <!-- / Menu -->
 
         <!-- Layout container -->
         <div class="layout-page">
-          <!-- Navbar -->   
-            @include('layouts.dashboard.nav')
+          <!-- Navbar -->
+            @include('includes.nav')
           <!-- end Navbar -->
 
           <!-- Content wrapper -->
@@ -90,41 +98,11 @@
             <div class="container-xxl flex-grow-1 container-p-y">
              {{-- content --}}
                 @yield('content')
-             {{-- end content --}}
             </div>
-            <!-- / Content -->
+            <!-- End Content -->
 
             <!-- Footer -->
-            <footer class="content-footer footer bg-footer-theme">
-              <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
-                <div class="mb-2 mb-md-0">
-                  ©
-                  <script>
-                    document.write(new Date().getFullYear());
-                  </script>
-                  , made with ❤️ by
-                  <a href="https://themeselection.com" target="_blank" class="footer-link fw-bolder">ThemeSelection</a>
-                </div>
-                <div>
-                  <a href="https://themeselection.com/license/" class="footer-link me-4" target="_blank">License</a>
-                  <a href="https://themeselection.com/" target="_blank" class="footer-link me-4">More Themes</a>
-
-                  <a
-                    href="https://themeselection.com/demo/sneat-bootstrap-html-admin-template/documentation/"
-                    target="_blank"
-                    class="footer-link me-4"
-                    >Documentation</a
-                  >
-
-                  <a
-                    href="https://github.com/themeselection/sneat-html-admin-template-free/issues"
-                    target="_blank"
-                    class="footer-link me-4"
-                    >Support</a
-                  >
-                </div>
-              </div>
-            </footer>
+            @include('includes.footer')
             <!-- / Footer -->
 
             <div class="content-backdrop fade"></div>
@@ -139,7 +117,7 @@
     </div>
     <!-- / Layout wrapper -->
 
-   
+
     <!-- Core JS -->
     <!-- build:js assets/vendor/js/core.js') }} -->
     <script src="{{ asset('assets/vendor/libs/jquery/jquery.js') }}"></script>
@@ -160,6 +138,12 @@
     <script src="{{ asset('assets/js/dashboards-analytics.js') }}"></script>
 
     <!-- Place this tag in your head or just before your close body tag. -->
-    <script async defer src="https://buttons.github.io/buttons.js') }}"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    {{-- membuat add on js tanpa mengganggu js utama --}}
+    @stack('scripts')
+    {{-- end membuat add on js tanpa mengganggu js utama --}}
+    @apexchartsScripts
+    @include('sweetalert::alert')
+
   </body>
 </html>

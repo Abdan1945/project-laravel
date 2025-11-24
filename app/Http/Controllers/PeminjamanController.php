@@ -3,6 +3,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Peminjaman;
 use App\Models\Buku;
+
+use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Http\Request;
 
 class PeminjamanController extends Controller
@@ -10,13 +12,17 @@ class PeminjamanController extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
-
+        $title = 'Delete Data!';
+        $text = "Are you sure you want to delete?";
+        confirmDelete($title, $text);
         $peminjaman = Peminjaman::with(['bukus'])
             ->when($search, function ($query, $search) {
                 return $query->where('kode_peminjaman', 'like', "%{$search}%");
             })
             ->latest()
             ->get();
+
+
 
         return view('project.peminjaman.index', compact('peminjaman', 'search'));
     }
@@ -65,10 +71,11 @@ class PeminjamanController extends Controller
     // Simpan ke pivot (peminjaman_detail)
     $peminjaman->bukus()->attach($pivot);
 
+     Alert::success('Berhasil', 'Data Kategori Buku berhasil ditambahkan.');
     return redirect()->route('peminjaman.index')
         ->with('success', 'Peminjaman berhasil disimpan!');
 }
-    
+
 
     public function show($id)
     {
@@ -133,6 +140,7 @@ class PeminjamanController extends Controller
     // Simpan ke pivot (peminjaman_detail)
     $peminjaman->bukus()->attach($pivot);
 
+     Alert::success('Berhasil', 'Data Kategori Buku berhasil diupdate.');
     return redirect()->route('peminjaman.index')
         ->with('success', 'Peminjaman berhasil disimpan!');
 }
@@ -155,7 +163,7 @@ class PeminjamanController extends Controller
 
         // Hapus data utama
         $peminjaman->delete();
-
+        Alert::success('Berhasil', 'Data Peminjaman berhasil dihapus & stok kembali!');
         return redirect()->route('peminjaman.index')->with('success', 'Peminjaman berhasil dihapus & stok kembali!');
     }
 

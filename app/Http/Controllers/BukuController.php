@@ -13,14 +13,16 @@ class BukuController extends Controller
     public function index()
     {
         $bukus = Buku::with(['kategoriBuku', 'pengarangs'])->latest()->get();
-        
+         $title = 'Delete Data!';
+        $text = "Are you sure you want to delete?";
+        confirmDelete($title, $text);
         return view('project.buku.index', compact('bukus'));
     }
 
     public function create()
-    { 
+    {
         $kategoris  = KategoriBuku::all();
-        $pengarangs = Pengarang::all();       
+        $pengarangs = Pengarang::all();
 
         return view('project.buku.create', compact('kategoris', 'pengarangs'));
     }
@@ -85,7 +87,7 @@ class BukuController extends Controller
 
         // Sinkron pengarang many-to-many
         $buku->pengarangs()->sync($request->pengarang_id);
-
+        Alert::success('Updated!', 'Your file has been updated.');
         return redirect()->route('buku.index')->with('success', 'Data buku berhasil diperbarui');
     }
 
@@ -94,12 +96,8 @@ class BukuController extends Controller
     {
         $buku = Buku::findOrFail($id);+
         $buku->delete();
-
-        Alert::warning('Delete User!', 'Are you sure you want to delete?')
-              ->showConfirmButton('Yes')
-              ->showCancelButton('No');
-
+        Alert::success('Deleted!', 'Your file has been deleted.');
         return redirect()->route('buku.index');
-        
+
     }
 }
