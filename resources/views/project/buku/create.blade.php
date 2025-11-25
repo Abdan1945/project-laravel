@@ -17,7 +17,7 @@
     @endif
 
     <div class="card shadow-sm">
-       <div class="col-md-6">
+       <div class="col-md-12">
                   <div class="card-body">
             <form action="{{ route('buku.store') }}" method="POST">
                 @csrf
@@ -54,15 +54,15 @@
 
                 <div id="produk-wrapper">
                     <div class="row produk-item mb-3">
-                        <div class="col-md-5">
+                        <div class="col-md-12">
                             <label for="pengarang_id" class="form-label">Pengarang</label>
-                            <select name="pengarang_id[]" id="pengarang_id" class="form-select js-multiple" multiple>
+                            <select name="pengarang_id[]" id="pengarang_id" class="form-select js-multiple form-control" multiple>
                                 <option value="">-- Pilih Pengarang --</option>
                                 @foreach ($pengarangs as $p)
                                     <option value="{{ $p->id }}">{{ $p->nama_pengarang  }}</option>
                                 @endforeach
                             </select>
-                             
+
                         </div>
 
                          <div class="mb-3">

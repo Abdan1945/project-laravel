@@ -9,22 +9,45 @@ use App\Models\Peminjaman;
 use Akaunting\Apexcharts\Chart;
 use Illuminate\Http\Request;
 
-
 class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+        // ======= KARTU =======
         $bukuCount = Buku::count();
         $kategoriCount = KategoriBuku::count();
         $pengarangCount = Pengarang::count();
         $peminjamanCount = Peminjaman::count();
 
-        $chart = new Chart('bar', 'apexcharts');
-        $chart->setTitle('Data Buku per Kategori');
-        $chart->setSubtitle('Jumlah Buku berdasarkan Kategori');
-        $chart->setLabels(KategoriBuku::pluck('nama_kategori')->toArray());
-        $chart->setDataset('Income by Category', 'donut', [1907, 1923]);
+        // ======= PEMINJAMAN PER BULAN =======
+        $peminjamanBulanan = Peminjaman::selectRaw('MONTH(tanggal_peminjaman) as bulan, COUNT(*) as total')
+            ->whereYear('tanggal_peminjaman', date('Y'))
+            ->groupBy('bulan')
+            ->pluck('total', 'bulan')
+            ->toArray();
+        // Isi 12 bulan
+        $dataChart = [];
+        for ($i = 1; $i <= 12; $i++) {
+            $dataChart[] = $peminjamanBulanan[$i] ?? 0;
+        }
 
-        return view('project.dashboard', compact('bukuCount', 'kategoriCount', 'pengarangCount', 'peminjamanCount', 'chart'));
+        // ======= CHART =======
+        $chart = new Chart;
+        $chart->setType('area')
+            ->setHeight(350)
+            ->setTitle('Statistik Peminjaman Buku')
+            ->setLabels([
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ])
+            ->setDataset('Total Peminjaman', 'area', $dataChart);
+
+        return view('project.dashboard', compact(
+            'bukuCount',
+            'kategoriCount',
+            'pengarangCount',
+            'peminjamanCount',
+            'chart'
+        ));
     }
 }

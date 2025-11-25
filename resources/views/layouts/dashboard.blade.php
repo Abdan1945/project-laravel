@@ -63,14 +63,6 @@
 
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js') }} in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
-    <script src="{{ asset('assets/js/config.js') }}"></script>
-     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-     <script>
-         $(document).ready(function() {
-             $('.js-multiple').select2();
-         });
-
-     </script>
   </head>
 
   <body>
@@ -129,8 +121,9 @@
     <!-- endbuild -->
 
     <!-- Vendors JS -->
-    <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>
+    {{-- <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script> --}}
 
+    {{-- <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> --}}
     <!-- Main JS -->
     <script src="{{ asset('assets/js/main.js') }}"></script>
 
@@ -139,11 +132,26 @@
 
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="{{ asset('assets/js/config.js') }}"></script>
+     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+     <script>
+         $(document).ready(function() {
+             $('.js-multiple').select2();
+         });
+
+     </script>
     {{-- membuat add on js tanpa mengganggu js utama --}}
-    @stack('scripts')
+
     {{-- end membuat add on js tanpa mengganggu js utama --}}
-    @apexchartsScripts
+
+     {{-- Sweet Alert --}}
     @include('sweetalert::alert')
+    {{-- end Sweet Alert --}}
+
+    {{-- ApexCharts --}}
+    @apexchartsScripts
+    {{-- end ApexCharts --}}
+     @stack('scripts')
 
   </body>
 </html>

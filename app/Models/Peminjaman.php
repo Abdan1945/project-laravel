@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Peminjaman extends Model
 {
-    protected $table = 'peminjaman';
+    protected $table = 'peminjaman'; // FIX PENTING!!
+
+    protected $guarded = [];
     protected $fillable = ['kode_peminjaman', 'nama_peminjam', 'tanggal_peminjaman', 'tanggal_kembali'] ;
 
     public function bukus()
