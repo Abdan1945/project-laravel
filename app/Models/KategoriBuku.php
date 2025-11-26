@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class KategoriBuku extends Model
 {
-    protected $fillable = ['nama_kategori'] ;
+    protected $fillable = ['nama_kategori'];
 
     public function bukus()
     {

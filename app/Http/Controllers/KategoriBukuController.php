@@ -72,7 +72,7 @@ class KategoriBukuController extends Controller
         return redirect()->route('kategori.index')->with('success', 'Kategori Buku berhasil diupdate.');
     }
 
-    /**
+    /**kategori_buku_id
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)

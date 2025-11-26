@@ -20,7 +20,8 @@ class PeminjamanController extends Controller
                 return $query->where('kode_peminjaman', 'like', "%{$search}%");
             })
             ->latest()
-            ->get();
+            ->paginate(5);
+
 
 
 
@@ -43,13 +44,20 @@ class PeminjamanController extends Controller
         'jumlah.*'      => 'required|integer|min:1',
     ]);
 
+    if ($request->tanggal_peminjaman > $request->tanggal_kembali) {
+
+        Alert::error('Error', 'Tanggal kembali harus lebih besar dari tanggal peminjaman.');
+        return back();
+    }
     // Buat header peminjaman
     $peminjaman = Peminjaman::create([
         'kode_peminjaman'    => 'PJ-' . strtoupper(uniqid()),
         'nama_peminjam'      => $request->nama_peminjam,
-        'tanggal_peminjaman' => now(),
-        'tanggal_kembali'    => now()->addDays(7),
+        'tanggal_peminjaman' => $request->tanggal_peminjaman,
+        'tanggal_kembali'    => $request->tanggal_kembali,
     ]);
+
+
 
     $pivot = [];
 
@@ -116,8 +124,8 @@ class PeminjamanController extends Controller
         // Update data peminjaman
         $peminjaman->update([
             'nama_peminjaman'    => $request->nama_peminjaman,
-            'tanggal_peminjaman' => now(),
-            'tanggal_kembali'    => now(),
+            'tanggal_peminjaman' => $request->tanggal_peminjaman,
+            'tanggal_kembali'    => $request->tanggal_kembali,
         ]);
 
         $pivot = [];
