@@ -201,9 +201,7 @@ label.form-label {
                             <th>No</th>
                             <th>Kode</th>
                             <th>Peminjam</th>
-                            <th>Kategori</th>
                             <th>Judul Buku</th>
-                            <th>Pengarang</th>
                             <th>Tanggal Pinjam</th>
                             <th>Tanggal Kembali</th>
                             <th>Jumlah</th>
@@ -222,22 +220,8 @@ label.form-label {
                             <td>{{ $pj->nama_peminjam }}</td>
 
                             <td>
-                                @foreach($pj->bukus as $buku)
-                                    <span class="badge-category">
-                                        {{ $buku->kategoriBuku->nama_kategori ?? '-' }}
-                                    </span><br>
-                                @endforeach
-                            </td>
-
-                            <td>
                                 @foreach ($pj->bukus as $buku)
                                     <span class="fw-semibold">{{ $buku->judul }}</span><br>
-                                @endforeach
-                            </td>
-
-                            <td>
-                                @foreach ($pj->bukus as $buku)
-                                    {{ $buku->pengarangs->pluck('nama_pengarang')->join(', ') ?: '-' }}<br>
                                 @endforeach
                             </td>
 

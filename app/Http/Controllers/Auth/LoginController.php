@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
 class LoginController extends Controller
 {
+
     /*
     |--------------------------------------------------------------------------
     | Login Controller
@@ -35,6 +36,8 @@ class LoginController extends Controller
      */
     public function __construct()
     {
+        // Show a success alert when the controller is instantiated (avoid placing expressions directly in class scope)
+        Alert::success('Welcome!', 'Selamat datang kembali 👋');
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
     }

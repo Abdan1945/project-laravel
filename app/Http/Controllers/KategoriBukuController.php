@@ -30,7 +30,7 @@ class KategoriBukuController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama_kategori' => 'required|string|max:255',
+            'nama_kategori' => 'required|string|max:255|unique:kategori_bukus,nama_kategori',
         ]);
 
         $kategoris = new KategoriBuku();
@@ -62,7 +62,7 @@ class KategoriBukuController extends Controller
     public function update(Request $request, string $id)
     {
         $validated = $request->validate([
-            'nama_kategori' => 'required|string|max:255',
+            'nama_kategori' => 'required|string|max:255|unique:kategori_bukus,nama_kategori,',
         ]);
 
         $kategoris = KategoriBuku::findOrFail($id);

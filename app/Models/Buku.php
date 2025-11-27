@@ -28,5 +28,6 @@ class Buku extends Model
     {
         return $this->hasMany(PeminjamanDetail::class);
     }
+    
 
 }

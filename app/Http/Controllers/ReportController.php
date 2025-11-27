@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Peminjaman;
 use PDF;
 
+
 class ReportController extends Controller
 {
     public function index(Request $request)
@@ -27,7 +28,7 @@ class ReportController extends Controller
         // Ambil data
         $peminjaman = $query->orderBy('tanggal_peminjaman', 'DESC')->get();
 
-        Alert::
+
         return view('project.reports.index', compact('peminjaman'));
     }
 

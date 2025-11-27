@@ -85,8 +85,8 @@
 </style>
 
 	<center>
-		<h5>Membuat Laporan PDF Dengan DOMPDF Laravel</h4>
-		<h6><a target="_blank" href="https://www.malasngoding.com/membuat-laporan-…n-dompdf-laravel/">www.malasngoding.com</a></h5>
+		<h5>Laporan Data Peminjaman Buku</h4>
+		<h6>Tanggal: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</h5>
 	</center>
 
 	<table class='table table-bordered'>
@@ -95,9 +95,7 @@
             <th>No</th>
             <th>Kode Peminjaman</th>
             <th>Nama Peminjam</th>
-            <th>Kategori</th>
             <th>Judul Buku</th>
-            <th>Pengarang</th>
             <th>Peminjaman</th>
             <th>Kembali</th>
             <th>Jumlah</th>
@@ -111,20 +109,8 @@
 				<td>{{ $p->kode_peminjaman }}</td>
                 <td>{{ $p->nama_peminjam }}</td>
                 <td>
-                    @foreach($p->bukus as $buku)
-                        <span class="badge bg-info mb-1">
-                            {{ $buku->kategoriBuku->nama_kategori ?? '-' }}
-                        </span><br>
-                    @endforeach
-                </td>
-                <td>
                     @foreach ($p->bukus as $buku)
                         {{ $buku->judul }}<br>
-                    @endforeach
-                </td>
-                <td>
-                    @foreach ($p->bukus as $buku)
-                        {{ $buku->pengarangs->pluck('nama_pengarang')->join(', ') ?: '-' }}<br>
                     @endforeach
                 </td>
                 <td>{{ \Carbon\Carbon::parse($p->tanggal_peminjaman)->format('d/m/Y') }}</td>

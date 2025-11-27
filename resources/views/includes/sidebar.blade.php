@@ -1,93 +1,106 @@
 <aside class="sidebar">
 
-    <!-- Brand -->
+    <!-- BRAND -->
     <div class="brand">
-        <i class="bx bx-library"></i>
-        Perpustakaan
+        <div class="brand-icon">
+            <i class="bx bx-library"></i>
+        </div>
+        <span class="brand-title">Perpustakaan</span>
     </div>
 
     <ul class="menu-list">
 
         <!-- Dashboard -->
-        <div class="menu-header">Dashboard</div>
+        <p class="menu-label">Dashboard</p>
         <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <a href="{{ route('dashboard') }}" class="menu-link">
-                <i class="bx bx-home-circle"></i>
-                Dashboard
+                <i class="bx bx-home"></i>
+                <span>Dashboard</span>
             </a>
         </li>
 
-        <!-- Kategori Buku -->
-        <div class="menu-header">Kategori Buku</div>
+        <!-- Kategori -->
+        <p class="menu-label">Kategori Buku</p>
         <li class="menu-item {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
             <a href="{{ route('kategori.index') }}" class="menu-link">
                 <i class="bx bx-category"></i>
-                Kategori Buku
+                <span>Kategori Buku</span>
             </a>
         </li>
 
-        <!-- Pengarang Buku -->
-        <div class="menu-header">Pengarang Buku</div>
+        <!-- Pengarang -->
+        <p class="menu-label">Pengarang</p>
         <li class="menu-item {{ request()->routeIs('pengarang.*') ? 'active' : '' }}">
             <a href="{{ route('pengarang.index') }}" class="menu-link">
                 <i class="bx bx-user"></i>
-                Pengarang Buku
+                <span>Pengarang Buku</span>
             </a>
         </li>
 
         <!-- Buku -->
-        <div class="menu-header">Buku</div>
+        <p class="menu-label">Buku</p>
         <li class="menu-item {{ request()->routeIs('buku.*') ? 'active' : '' }}">
             <a href="{{ route('buku.index') }}" class="menu-link">
                 <i class="bx bx-book"></i>
-                Buku
+                <span>Buku</span>
             </a>
         </li>
 
         <!-- Peminjaman -->
-        <div class="menu-header">Peminjaman</div>
+        <p class="menu-label">Peminjaman</p>
         <li class="menu-item {{ request()->routeIs('peminjaman.*') ? 'active' : '' }}">
             <a href="{{ route('peminjaman.index') }}" class="menu-link">
                 <i class="bx bx-book-reader"></i>
-                Peminjaman
+                <span>Peminjaman</span>
             </a>
         </li>
+
         <!-- Laporan -->
-        <div class="menu-header">Laporan</div>
+        <p class="menu-label">Laporan</p>
         <li class="menu-item {{ request()->routeIs('report.*') ? 'active' : '' }}">
             <a href="{{ route('report.index') }}" class="menu-link">
                 <i class="bx bx-file"></i>
-                Laporan
+                <span>Laporan</span>
             </a>
         </li>
+
     </ul>
 
+    <div class="sidebar-footer">
+        <span>✨ Perpustakaan ✨</span>
+    </div>
+
+</aside>
+
 <style>
+/* ================================================
+   SIDEBAR STYLE — SNEAT PRO MAX 2025
+   ================================================ */
+
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background: #f3f4f8;
 }
 
-/* === SIDEBAR === */
+/* SIDEBAR WRAPPER */
 .sidebar {
-    width: 260px;
+    width: 270px;
     height: 100vh;
+    background: #ffffff;
     position: fixed;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(15px) saturate(180%);
-    border-right: 1px solid rgba(200, 200, 255, 0.25);
-    padding: 30px 20px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
-    border-radius: 0 25px 25px 0;
-    animation: slideFadeIn .6s ease forwards;
+    padding: 28px 22px;
+    border-right: 1px solid #e5e7eb;
+    box-shadow: 2px 0 25px rgba(0,0,0,0.06);
+    border-radius: 0 18px 18px 0;
+    overflow-y: auto;
+    animation: slideIn 0.35s ease-out;
 }
 
-@keyframes slideFadeIn {
-    from { opacity: 0; transform: translateX(-30px); }
-    to { opacity: 1; transform: translateX(0); }
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
 }
 
 /* BRAND */
@@ -95,99 +108,103 @@ body {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 22px;
-    font-weight: 800;
-    color: #4f46e5;
-    margin-bottom: 30px;
-    letter-spacing: 0.5px;
+    margin-bottom: 35px;
 }
 
-.brand i {
-    font-size: 28px;
-    padding: 12px;
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: #eef0ff;
+    border: 1px solid #dcdfff;
     border-radius: 14px;
-    background: linear-gradient(145deg, #e0e7ff, #ffffff);
-    box-shadow: 4px 4px 8px #cdd4f7, -4px -4px 8px #ffffff;
-    transition: all 0.3s ease;
+    display: grid;
+    place-items: center;
 }
 
-.brand i:hover {
-    transform: scale(1.1);
-    box-shadow: 6px 6px 12px #cdd4f7, -6px -6px 12px #ffffff;
+.brand-icon i {
+    font-size: 26px;
+    color: #4f46e5;
 }
 
-/* MENU HEADER */
-.menu-header {
-    font-size: 12px;
+.brand-title {
+    font-size: 22px;
     font-weight: 700;
-    opacity: 0.7;
-    margin: 20px 0 10px;
-    padding-left: 5px;
-    letter-spacing: 0.6px;
+    color: #4f46e5;
+}
+
+/* MENU LABEL */
+.menu-label {
+    font-size: 11px;
     text-transform: uppercase;
-    color: #6b7280;
+    color: #6f70ad;
+    margin: 20px 0 10px;
+    padding-left: 4px;
+    font-weight: 600;
+    opacity: 0.7;
 }
 
 /* MENU ITEM */
 .menu-item {
     list-style: none;
-    margin: 4px 0;
+    margin-bottom: 4px;
 }
 
 .menu-link {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 12px 16px;
-    border-radius: 16px;
-    text-decoration: none;
-    color: #374151;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #444;
     font-size: 15px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    background: transparent;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
 }
 
 .menu-link i {
     font-size: 20px;
-    opacity: 0.85;
-    transition: all 0.3s ease;
+    color: #6b6e82;
+    transition: 0.25s;
 }
 
-/* HOVER EFFECT */
+/* HOVER */
 .menu-link:hover {
-    background: rgba(99,102,241,0.1);
-    transform: translateX(6px);
-    box-shadow: 4px 4px 12px rgba(99,102,241,0.15);
+    background: #f4f4ff;
     color: #4f46e5;
+    transform: translateX(6px);
 }
 
 .menu-link:hover i {
     color: #4f46e5;
 }
 
-/* ACTIVE ITEM */
+/* ACTIVE */
 .menu-item.active .menu-link {
-    background: linear-gradient(135deg, #6366f1, #818cf8);
-    color: white;
-    box-shadow: 0 8px 20px rgba(99,102,241,0.4);
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(79,70,229,0.30);
+    transform: translateX(0);
 }
 
 .menu-item.active .menu-link i {
-    color: white;
+    color: #ffffff;
 }
 
-/* SCROLLBAR (opsional) */
-.sidebar::-webkit-scrollbar {
-    width: 6px;
+/* FOOTER */
+.sidebar-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #4f46e5;
+    opacity: 0.6;
 }
+
+/* SCROLLBAR */
+.sidebar::-webkit-scrollbar { width: 7px; }
 .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(99,102,241,0.3);
-    border-radius: 3px;
+    background: #d6d8f5;
+    border-radius: 4px;
 }
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
+.sidebar::-webkit-scrollbar-track { background: transparent; }
 </style>
-
-</aside>

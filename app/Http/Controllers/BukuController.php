@@ -36,6 +36,7 @@ class BukuController extends Controller
             'stok'             => 'required|integer',
             'tahun'            => 'required|integer',
         ]);
+        
 
         // 1. Simpan data buku
         $buku = Buku::create([

@@ -28,7 +28,7 @@ class PengarangController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama_pengarang' => 'required|string|max:255',
+            'nama_pengarang' => 'required|string|max:255|unique:pengarangs,nama_pengarang',
         ]);
 
         $pengarangs = new Pengarang();
@@ -57,16 +57,17 @@ class PengarangController extends Controller
      */
     public function update(Request $request, string $id)
     {
-         $validated = $request->validate([
-            'nama_pengarang' => 'required|string|max:255',
+        $validated = $request->validate([
+            'nama_pengarang' => 'required|string|max:255|unique:pengarangs,nama_pengarang',
         ]);
 
-        $pengarangs = new Pengarang();
-        $pengarangs->nama_pengarang = $request->nama_pengarang;
-        $pengarangs->save();
+        Pengarang::where('id', $id)->update([
+            'nama_pengarang' => $request->nama_pengarang
+        ]);
 
-        return redirect()->route('pengarang.index')->with('success', 'Pengarang berhasil ditambahkan.');
+        return redirect()->route('pengarang.index')->with('success', 'Pengarang berhasil diupdate.');
     }
+
 
     //destroy
     public function destroy(string $id)
